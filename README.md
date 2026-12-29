@@ -10,14 +10,14 @@ I build web applications in JavaScript and TypeScript. My recent work includes a
 
 | Project | Try it | Implementation |
 | :--- | :--- | :--- |
-| [Apex Dental](https://github.com/AbdulRehman-Syed/Apex-Dental) | [Compare two clinic questions](https://abdulrehman-syed.github.io/portfolio/#demo-apex) | A JavaScript classifier ranks seven intents by cosine similarity. A separate state machine handles simulated bookings. |
+| [Apex Dental](https://github.com/AbdulRehman-Syed/Apex-Dental) | [See how a question is classified](https://abdulrehman-syed.github.io/portfolio/#demo-apex) | A JavaScript classifier ranks seven intents by cosine similarity. A separate state machine handles simulated bookings. |
 | [Fold](https://github.com/AbdulRehman-Syed/Fold) | [Search for a snippet and present it](https://abdulrehman-syed.github.io/Fold/) | The TypeScript importer checks every record for invalid fields and duplicate IDs before replacing the saved library. |
 | [Ledger](https://github.com/AbdulRehman-Syed/Ledger) | [Change the reporting period](https://abdulrehman-syed.github.io/Ledger/) | Charts and reports share one transaction history. Totals use integer cents to avoid rounding errors. |
 | [Daylight](https://github.com/AbdulRehman-Syed/Daylight) | [Look up a five-day forecast](https://abdulrehman-syed.github.io/Daylight/) | Each city search cancels pending requests so an older response can’t overwrite the latest forecast. |
 
 ### Inside Apex Dental
 
-“Can I park nearby?” and “Move my booking to Tuesday” look like ordinary questions, but only the second needs a rescheduling policy. I separated the classifier from the booking rules so I could test each decision independently.
+“Book a visit for Tuesday” and “Move my booking to Tuesday” share several words, but they need different responses. I added an explicit rule for rescheduling so a request to move a visit doesn’t start a new booking. The classifier and the booking flow have separate tests.
 
 [See the classifier evaluation](https://github.com/AbdulRehman-Syed/Apex-Dental#evaluation) · [Read the 13 routing tests](https://github.com/AbdulRehman-Syed/Apex-Dental/blob/main/tests/router.test.mjs)
 
